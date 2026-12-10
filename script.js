@@ -9,15 +9,15 @@
   var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzxGaOy_aT4Da3Dc_yzfJyWvU-Ac4zziVNcHhGB_c3vqkIUEmVRsRlkc1A1599KgoQH/exec';
 
   var SERVICES = [
-    { name: 'Bush Hogging', check: 'Bush hogging', tag: 'fields & overgrowth', img: 'bushhog-ocean.jpg', pos: 'center 60%', blurb: 'Tall grass, saplings and thick brush knocked down fast with a tractor-mounted rotary cutter. Great for taking back fields, views and lots that got away from you.', points: ['Overgrown fields & pastures', 'Waterfront & view clearing', 'Seasonal or one-time mowing', 'Lot prep before a sale'] },
-    { name: 'Land Clearing', check: 'Land clearing', tag: 'lots & house sites', img: 'hitachi.jpg', pos: 'center', blurb: 'Trees, stumps, brush and rock out of the way so you can build, farm or just use your land. We size the machine to the job, from a compact Bobcat to a full-size Hitachi.', points: ['House & camp sites', 'Driveway & road cuts', 'Stump & rock removal', 'Brush piling & disposal'] },
-    { name: 'Stump Grinding', check: 'Stump grinding', tag: 'bye bye stumps', img: 'hitachi.jpg', pos: 'right 70%', blurb: 'Stumps ground down below the surface so you can mow, plant or build right over the spot. Gets rid of trip hazards and eyesores without tearing up the whole yard.', points: ['Single stumps or whole lots', 'Ground down below grade', 'Chips cleaned up or left as mulch', 'Pairs with tree & land clearing'] },
-    { name: 'Land Maintenance', check: 'Land maintenance', tag: 'keep it in shape', img: 'road-excavator.jpg', pos: 'center', blurb: 'Ongoing care so your place stays usable all year: roadside brush, ditches, culverts, edges and trails kept open and under control.', points: ['Roadside & edge trimming', 'Ditch & culvert cleanout', 'Trail upkeep', 'Seasonal property visits'] },
-    { name: 'Forestry Mulching', check: 'Forestry mulching', tag: 'clear w/o the mess', img: 'excavator-fall.jpg', pos: 'center', blurb: 'Brush and small trees ground up right where they stand into a mulch layer that protects the soil. No burn piles, no hauling, just open ground.', points: ['Understory & brush removal', 'Trail & path cutting', 'Erosion-friendly finish', 'Wooded lot thinning'] },
-    { name: 'Road Grading', check: 'Road grading / rock raking', tag: 'camp roads & driveways', img: 'road-grading.jpg', pos: 'center 70%', blurb: 'Potholes, washboard and washouts smoothed out with a proper crown for drainage, then rock-raked clean so the road drives right and lasts longer.', points: ['Gravel driveways & camp roads', 'Crowning for drainage', 'Rock raking & cleanup', 'Mud-season washout repair'] },
-    { name: 'Storm Clean Up', check: 'Storm clean up', tag: 'after the nor’easter', img: 'brush-pile.jpg', pos: 'center 70%', blurb: 'Downed trees and limbs cut up, cleared and hauled off after Downeast storms so you can get in and out safely and get back to normal.', points: ['Downed tree removal', 'Blocked driveway clearing', 'Limb & debris pickup', 'Hauling & disposal'] },
-    { name: 'Wood Chipping', check: 'Wood chipping', tag: 'brush → chips', img: 'clearing-house.jpg', pos: 'center 55%', blurb: 'Brush piles and limbs run through our PTO chipper and turned into wood chips: spread on site for paths and beds, or hauled away.', points: ['Brush pile reduction', 'Chips left for landscaping', 'Pairs with clearing jobs', 'Haul-away available'] },
-    { name: 'Junk Removal', check: 'Junk removal', tag: 'haul it outta here', img: 'tractor-excavator.jpg', pos: 'center', blurb: 'Old debris, scrap and junk loaded up with the tractor and grapple and hauled off in the dump trailer. No more staring at that pile.', points: ['Yard & lot cleanouts', 'Scrap & debris hauling', 'Old structures & piles', 'Estate & move-out cleanups'] }
+    { slug: 'bush-hogging', name: 'Bush Hogging', check: 'Bush hogging', tag: 'fields & overgrowth', img: 'bushhog-ocean.jpg', pos: 'center 60%', blurb: 'Tall grass, saplings and thick brush knocked down fast with a tractor-mounted rotary cutter. Great for taking back fields, views and lots that got away from you.', points: ['Overgrown fields & pastures', 'Waterfront & view clearing', 'Seasonal or one-time mowing', 'Lot prep before a sale'] },
+    { slug: 'land-clearing', name: 'Land Clearing', check: 'Land clearing', tag: 'lots & house sites', img: 'hitachi.jpg', pos: 'center', blurb: 'Trees, stumps, brush and rock out of the way so you can build, farm or just use your land. We size the machine to the job, from a compact Bobcat to a full-size Hitachi.', points: ['House & camp sites', 'Driveway & road cuts', 'Stump & rock removal', 'Brush piling & disposal'] },
+    { slug: 'stump-grinding', name: 'Stump Grinding', check: 'Stump grinding', tag: 'bye bye stumps', img: 'hitachi.jpg', pos: 'right 70%', blurb: 'Stumps ground down below the surface so you can mow, plant or build right over the spot. Gets rid of trip hazards and eyesores without tearing up the whole yard.', points: ['Single stumps or whole lots', 'Ground down below grade', 'Chips cleaned up or left as mulch', 'Pairs with tree & land clearing'] },
+    { slug: 'land-maintenance', name: 'Land Maintenance', check: 'Land maintenance', tag: 'keep it in shape', img: 'road-excavator.jpg', pos: 'center', blurb: 'Ongoing care so your place stays usable all year: roadside brush, ditches, culverts, edges and trails kept open and under control.', points: ['Roadside & edge trimming', 'Ditch & culvert cleanout', 'Trail upkeep', 'Seasonal property visits'] },
+    { slug: 'forestry-mulching', name: 'Forestry Mulching', check: 'Forestry mulching', tag: 'clear w/o the mess', img: 'excavator-fall.jpg', pos: 'center', blurb: 'Brush and small trees ground up right where they stand into a mulch layer that protects the soil. No burn piles, no hauling, just open ground.', points: ['Understory & brush removal', 'Trail & path cutting', 'Erosion-friendly finish', 'Wooded lot thinning'] },
+    { slug: 'road-grading', name: 'Road Grading', check: 'Road grading / rock raking', tag: 'camp roads & driveways', img: 'road-grading.jpg', pos: 'center 70%', blurb: 'Potholes, washboard and washouts smoothed out with a proper crown for drainage, then rock-raked clean so the road drives right and lasts longer.', points: ['Gravel driveways & camp roads', 'Crowning for drainage', 'Rock raking & cleanup', 'Mud-season washout repair'] },
+    { slug: 'storm-cleanup', name: 'Storm Clean Up', check: 'Storm clean up', tag: 'after the nor’easter', img: 'brush-pile.jpg', pos: 'center 70%', blurb: 'Downed trees and limbs cut up, cleared and hauled off after Downeast storms so you can get in and out safely and get back to normal.', points: ['Downed tree removal', 'Blocked driveway clearing', 'Limb & debris pickup', 'Hauling & disposal'] },
+    { slug: 'wood-chipping', name: 'Wood Chipping', check: 'Wood chipping', tag: 'brush → chips', img: 'clearing-house.jpg', pos: 'center 55%', blurb: 'Brush piles and limbs run through our PTO chipper and turned into wood chips: spread on site for paths and beds, or hauled away.', points: ['Brush pile reduction', 'Chips left for landscaping', 'Pairs with clearing jobs', 'Haul-away available'] },
+    { slug: 'junk-removal', name: 'Junk Removal', check: 'Junk removal', tag: 'haul it outta here', img: 'tractor-excavator.jpg', pos: 'center', blurb: 'Old debris, scrap and junk loaded up with the tractor and grapple and hauled off in the dump trailer. No more staring at that pile.', points: ['Yard & lot cleanouts', 'Scrap & debris hauling', 'Old structures & piles', 'Estate & move-out cleanups'] }
   ];
 
   var GALLERY = [
@@ -36,6 +36,7 @@
   // ===== Helpers =====
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var updateFineSoon = false;
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var CHECK_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8A317" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
@@ -104,9 +105,6 @@
       }
     });
     tabs.appendChild(b);
-    var fl = el('a', 'navl', s.name); fl.href = '#services';
-    fl.addEventListener('click', function () { svc = i; renderSvc(true); });
-    $('#footServices').appendChild(fl);
   });
   var svcImg = $('#svcImg'), addBtn = $('#svcAdd');
   function renderSvc(swapImage) {
@@ -116,6 +114,7 @@
     $('#svcName').textContent = s.name;
     $('#svcBlurb').textContent = s.blurb;
     $('#svcTag').textContent = s.tag;
+    var more = $('#svcMore'); more.href = '/services/' + s.slug; more.textContent = 'Full details on ' + s.name.toLowerCase() + ' \u2192';
     var ul = $('#svcPoints'); ul.innerHTML = '';
     s.points.forEach(function (p) { var li = el('li'); var c = el('span', 'check'); c.innerHTML = CHECK_SVG; li.appendChild(c); li.appendChild(el('span', null, p)); ul.appendChild(li); });
     if (swapImage && svcImg.getAttribute('src') !== 'images/' + s.img) {
@@ -129,7 +128,13 @@
   addBtn.addEventListener('click', function () {
     var cb = checkboxFor(SERVICES[svc].check); cb.checked = !cb.checked; updateFine(); renderSvc();
   });
+  // Preselect a service from links like /?service=stump-grinding#quote
+  try {
+    var want = new URLSearchParams(window.location.search).get('service');
+    SERVICES.forEach(function (s, i) { if (s.slug === want) { svc = i; checkboxFor(s.check).checked = true; } });
+  } catch (err) {}
   renderSvc();
+  updateFineSoon = true;
 
   // ===== Process road =====
   var steps = $$('#steps .step'), road = $('#road'), digger = $('#digger'), step = 0, holdStep = false;
@@ -256,6 +261,7 @@
     form.reset(); updateFine(); renderSvc(); newTicket(); ticket.classList.remove('is-sent');
   });
   newTicket();
+  if (updateFineSoon) updateFine();
 
   $('#year').textContent = new Date().getFullYear();
 })();
