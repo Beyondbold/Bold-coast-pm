@@ -333,17 +333,19 @@
           <div class="fields">
             <label class="field"><span class="flabel">Name</span><input type="text" name="name" autocomplete="name" required></label>
             <label class="field"><span class="flabel">Phone</span><input type="tel" name="phone" autocomplete="tel" required></label>
+            <label class="field"><span class="flabel">Email <span style="opacity:.6; letter-spacing: 0; text-transform: none">(optional)</span></span><input type="email" name="email" autocomplete="email" inputmode="email"></label>
             <label class="field"><span class="flabel">Town / road</span><input type="text" name="town" autocomplete="address-level2"></label>
             <label class="field"><span class="flabel">Rough size</span><input type="text" name="size" placeholder="2 acres, 500 ft of road…"></label>
           </div>
+          <label class="hp" aria-hidden="true">Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
           <label class="field"><span class="flabel">Describe the job</span><textarea name="notes"></textarea></label>
           <button class="btn send" type="submit">Tear off &amp; send
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <p class="fine" id="fine">Opens your email app with this ticket filled in.</p>
+          <p class="fine" id="fine" aria-live="polite">We'll get back to you by phone or email.</p>
         </form>
         <div class="sent" aria-live="polite">
           <div class="stamp">Request<br>sent</div>
-          <p id="sentMsg">Your email app should have opened with your ticket filled in. Hit send there, or just give us a call.</p>
+          <p id="sentMsg">Thanks! We got your request and will be in touch soon. Need us sooner? Call (207) 263-5668.</p>
           <button class="linkbtn" type="button" id="newTicket">Start a new ticket</button>
         </div>
       </div>
