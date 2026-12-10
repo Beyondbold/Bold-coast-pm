@@ -4,6 +4,9 @@
 
   // ===== Edit business details here =====
   var EMAIL = 'damon.barker9@gmail.com';
+  // Paste the Google Apps Script "Web app URL" here (ends in /exec).
+  // While it's empty, the form falls back to opening the visitor's email app.
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzxGaOy_aT4Da3Dc_yzfJyWvU-Ac4zziVNcHhGB_c3vqkIUEmVRsRlkc1A1599KgoQH/exec';
 
   var SERVICES = [
     { name: 'Bush Hogging', check: 'Bush hogging', tag: 'fields & overgrowth', img: 'bushhog-ocean.jpg', pos: 'center 60%', blurb: 'Tall grass, saplings and thick brush knocked down fast with a tractor-mounted rotary cutter. Great for taking back fields, views and lots that got away from you.', points: ['Overgrown fields & pastures', 'Waterfront & view clearing', 'Seasonal or one-time mowing', 'Lot prep before a sale'] },
@@ -191,26 +194,62 @@
     $('#ticketNo').textContent = ticketNo;
     $('#ticketDate').textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase();
   }
+  var fine = $('#fine'), sendBtn = $('.send', form);
+  var FINE_DEFAULT = fine.textContent;
+  function setFine(msg, isErr) { fine.textContent = msg; fine.classList.toggle('err', !!isErr); }
   function updateFine() {
     var n = picked().length;
-    $('#fine').textContent = n ? n + ' item' + (n > 1 ? 's' : '') + ' checked · opens your email app to send' : 'Opens your email app with this ticket filled in.';
+    setFine(n ? n + ' item' + (n > 1 ? 's' : '') + ' checked \u00b7 ' + FINE_DEFAULT : FINE_DEFAULT);
   }
+  function showSent() { ticket.classList.add('is-sent'); ticket.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = form.elements;
-    if (!f.name.value.trim() || !f.phone.value.trim()) {
-      (f.name.value.trim() ? f.phone : f.name).focus();
-      $('#fine').textContent = 'Please add your name and phone so we can reach you.';
+    var name = f.name.value.trim(), phone = f.phone.value.trim(), email = f.email.value.trim();
+    if (!name || !phone) {
+      (name ? f.phone : f.name).focus();
+      setFine('Please add your name and phone so we can reach you.', true);
       return;
     }
-    var body = 'Work order No. ' + ticketNo + '\n\n' +
-      'Work needed: ' + (picked().join(', ') || '(not specified)') + '\n' +
-      'Name: ' + f.name.value + '\nPhone: ' + f.phone.value + '\n' +
-      'Town / road: ' + f.town.value + '\nRough size: ' + f.size.value + '\n\n' + f.notes.value;
-    var subject = 'Work order request No. ' + ticketNo + (f.town.value ? ' - ' + f.town.value : '');
-    window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    $('#sentMsg').textContent = 'Your email app should have opened with ticket No. ' + ticketNo + ' filled in. Hit send there, or just give us a call.';
-    setTimeout(function () { ticket.classList.add('is-sent'); }, 300);
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      f.email.focus();
+      setFine('That email doesn\u2019t look right. Fix it or leave it blank.', true);
+      return;
+    }
+    var data = {
+      ticket: ticketNo, work: picked(), name: name, phone: phone, email: email,
+      town: f.town.value.trim(), size: f.size.value.trim(), notes: f.notes.value.trim(),
+      company: f.company.value
+    };
+
+    // No script connected yet: fall back to the visitor's email app.
+    if (!SCRIPT_URL) {
+      var body = 'Work order No. ' + ticketNo + '\n\nWork needed: ' + (data.work.join(', ') || '(not specified)') +
+        '\nName: ' + name + '\nPhone: ' + phone + '\nEmail: ' + email + '\nTown / road: ' + data.town +
+        '\nRough size: ' + data.size + '\n\n' + data.notes;
+      window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Work order request No. ' + ticketNo) + '&body=' + encodeURIComponent(body);
+      $('#sentMsg').textContent = 'Your email app should have opened with ticket No. ' + ticketNo + ' filled in. Hit send there, or just give us a call.';
+      setTimeout(showSent, 300);
+      return;
+    }
+
+    sendBtn.disabled = true;
+    var label = sendBtn.firstChild.nodeValue;
+    sendBtn.firstChild.nodeValue = 'Sending\u2026 ';
+    setFine('Sending your work order\u2026');
+    // text/plain keeps this a "simple" request, which Google Apps Script accepts from any website.
+    fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error((res && res.error) || 'Send failed');
+        $('#sentMsg').textContent = 'Thanks, ' + name.split(' ')[0] + '! Ticket No. ' + ticketNo + ' is in. We\u2019ll be in touch soon. Need us sooner? Call (207) 263-5668.';
+        showSent();
+      })
+      .catch(function () {
+        setFine('Couldn\u2019t send just now. Please call or text (207) 263-5668, or try again.', true);
+      })
+      .then(function () { sendBtn.disabled = false; sendBtn.firstChild.nodeValue = label; });
   });
   $('#newTicket').addEventListener('click', function () {
     form.reset(); updateFine(); renderSvc(); newTicket(); ticket.classList.remove('is-sent');
