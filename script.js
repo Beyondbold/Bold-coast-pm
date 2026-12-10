@@ -11,6 +11,7 @@
   var SERVICES = [
     { name: 'Bush Hogging', check: 'Bush hogging', tag: 'fields & overgrowth', img: 'bushhog-ocean.jpg', pos: 'center 60%', blurb: 'Tall grass, saplings and thick brush knocked down fast with a tractor-mounted rotary cutter. Great for taking back fields, views and lots that got away from you.', points: ['Overgrown fields & pastures', 'Waterfront & view clearing', 'Seasonal or one-time mowing', 'Lot prep before a sale'] },
     { name: 'Land Clearing', check: 'Land clearing', tag: 'lots & house sites', img: 'hitachi.jpg', pos: 'center', blurb: 'Trees, stumps, brush and rock out of the way so you can build, farm or just use your land. We size the machine to the job, from a compact Bobcat to a full-size Hitachi.', points: ['House & camp sites', 'Driveway & road cuts', 'Stump & rock removal', 'Brush piling & disposal'] },
+    { name: 'Stump Grinding', check: 'Stump grinding', tag: 'bye bye stumps', img: 'hitachi.jpg', pos: 'right 70%', blurb: 'Stumps ground down below the surface so you can mow, plant or build right over the spot. Gets rid of trip hazards and eyesores without tearing up the whole yard.', points: ['Single stumps or whole lots', 'Ground down below grade', 'Chips cleaned up or left as mulch', 'Pairs with tree & land clearing'] },
     { name: 'Land Maintenance', check: 'Land maintenance', tag: 'keep it in shape', img: 'road-excavator.jpg', pos: 'center', blurb: 'Ongoing care so your place stays usable all year: roadside brush, ditches, culverts, edges and trails kept open and under control.', points: ['Roadside & edge trimming', 'Ditch & culvert cleanout', 'Trail upkeep', 'Seasonal property visits'] },
     { name: 'Forestry Mulching', check: 'Forestry mulching', tag: 'clear w/o the mess', img: 'excavator-fall.jpg', pos: 'center', blurb: 'Brush and small trees ground up right where they stand into a mulch layer that protects the soil. No burn piles, no hauling, just open ground.', points: ['Understory & brush removal', 'Trail & path cutting', 'Erosion-friendly finish', 'Wooded lot thinning'] },
     { name: 'Road Grading', check: 'Road grading / rock raking', tag: 'camp roads & driveways', img: 'road-grading.jpg', pos: 'center 70%', blurb: 'Potholes, washboard and washouts smoothed out with a proper crown for drainage, then rock-raked clean so the road drives right and lasts longer.', points: ['Gravel driveways & camp roads', 'Crowning for drainage', 'Rock raking & cleanup', 'Mud-season washout repair'] },
@@ -30,7 +31,7 @@
     { src: 'road-excavator.jpg', cap: 'Roadside ditch work', pos: 'center 60%' }
   ];
 
-  var TICKER = ['Bush Hogging', 'Land Clearing', 'Land Maintenance', 'Forestry Mulching', 'Road Grading', 'Rock Raking', 'Storm Clean Up', 'Wood Chipping', 'Junk Removal'];
+  var TICKER = ['Bush Hogging', 'Land Clearing', 'Stump Grinding', 'Land Maintenance', 'Forestry Mulching', 'Road Grading', 'Rock Raking', 'Storm Clean Up', 'Wood Chipping', 'Junk Removal'];
 
   // ===== Helpers =====
   var $ = function (s, r) { return (r || document).querySelector(s); };
