@@ -136,7 +136,7 @@ button { font: inherit; }
 .facts-grid div:last-child { background: var(--ink); color: var(--paper); border-right: 0; }
 .facts-grid b { display: block; color: var(--brown); font-weight: 600; }
 .facts-grid div:last-child b { color: var(--gold); }
-.facts-grid strong { display: block; font-family: var(--display); font-weight: 900; font-size: 34px; margin-top: 4px; letter-spacing: 0; }
+.facts-grid strong { display: block; font-family: var(--display); font-weight: 900; font-size: 30px; line-height: 1.05; overflow-wrap: anywhere; margin-top: 4px; letter-spacing: 0; }
 
 /* Services */
 .split-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px; }
